@@ -2,68 +2,127 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="FitTrack">
 <title>FitTrack</title>
 <style>
-:root{--bg:#0B0D0F;--card:#16191D;--pill:#22262C;--fg:#FFF;--sub:#7C828D;--work:#C6F432;--rest:#8B78FF;--done:#38BDF8}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-body{margin:0;background:var(--bg);color:var(--fg);display:flex;justify-content:center;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.app{width:100%;max-width:420px;display:flex;flex-direction:column;padding:12px 18px 16px;gap:10px}
-.top{display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:20px;font-weight:800}
-.dots{display:flex;gap:8px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--pill);cursor:pointer}
-.dot.active{background:var(--work);transform:scale(1.2)}
-.ibtn{background:var(--card);border:none;color:var(--fg);border-radius:14px;padding:8px 12px;font-size:15px;cursor:pointer}
-.scr{display:none;flex-direction:column;gap:11px;flex:1}
-.scr.active{display:flex}
-.ext{text-align:center;font-size:17px;font-weight:700}
-.rwrap{position:relative;width:230px;height:230px;margin:0 auto;display:flex;align-items:center;justify-content:center}
-.rcent{position:absolute;text-align:center}
-.plbl{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--work)}
-.tval{font-size:44px;font-weight:800;line-height:1.1;margin:2px 0;font-variant-numeric:tabular-nums}
-.slbl{font-size:12px;color:var(--sub);font-weight:600}
-.ctrls{display:flex;justify-content:center;align-items:center;gap:16px}
-.cbtn{width:48px;height:48px;border-radius:50%;border:none;background:var(--card);color:var(--fg);font-size:18px;font-weight:700;cursor:pointer}
-.cbtn.play{width:64px;height:64px;background:var(--work);color:#0B0D0F;font-size:22px}
-.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.ccard{background:var(--card);border-radius:18px;padding:10px 8px;text-align:center}
-.clbl{font-size:10px;font-weight:800;margin-bottom:4px}
-.cval{font-size:20px;font-weight:800;margin-bottom:6px;cursor:pointer;font-variant-numeric:tabular-nums}
-.cbtns{display:flex;gap:4px}
-.cbtns button{flex:1;background:var(--pill);border:none;color:var(--fg);border-radius:10px;padding:6px 0;font-size:15px;font-weight:700;cursor:pointer}
-.card{background:var(--card);border-radius:18px;padding:14px}
-.pbox{display:flex;align-items:center;justify-content:space-between}
-.pbtn{background:var(--pill);border:none;color:var(--work);border-radius:12px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
-.drow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.dbtn{background:var(--card);border:none;color:var(--fg);border-radius:12px;padding:8px 0;font-size:12px;font-weight:700;cursor:pointer}
-.dbtn.active{background:var(--work);color:#0B0D0F}
-.prow{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:6px 0}
-.prbtn{background:var(--pill);border:none;color:var(--fg);border-radius:10px;padding:7px 4px;font-size:11px;font-weight:700;cursor:pointer}
-.prbtn.active{background:var(--rest);color:#FFF}
-.irow{display:flex;gap:6px;margin-bottom:8px}
-.inp{background:var(--pill);border:none;color:var(--fg);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600;outline:none;width:100%}
-.mainbtn{width:100%;background:var(--work);color:#0B0D0F;border:none;border-radius:12px;padding:10px;font-size:13px;font-weight:800;cursor:pointer}
-.sitem{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:12px;padding:8px 12px;font-size:12px}
-.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.bars{display:flex;align-items:flex-end;justify-content:space-between;height:130px;padding-top:16px;gap:8px}
-.bcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
-.bar{width:100%;max-width:26px;border-radius:8px;min-height:12px}
-.srow{display:flex;justify-content:space-between;align-items:center;padding:4px 0}
-.nav{background:var(--card);border-radius:22px;padding:6px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:auto}
-.nav button{background:transparent;border:none;color:var(--sub);border-radius:16px;padding:10px 4px;font-size:12px;font-weight:700;cursor:pointer}
-.nav button.active{background:var(--pill);color:var(--work)}
+:root {
+  --bg:#0B0D0F; --card:#16191D; --pill:#22262C;
+  --fg:#FFFFFF; --sub:#7C828D;
+  --work:#C6F432; --rest:#8B78FF; --done:#38BDF8;
+}
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body {
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  display:flex; justify-content:center; min-height:100vh;
+}
+.app {
+  width:100%; max-width:410px; padding:14px 18px;
+  display:flex; flex-direction:column; gap:10px;
+}
+.top { display:flex; align-items:center; justify-content:space-between; }
+.logo { font-size:20px; font-weight:800; }
+.dots { display:flex; gap:8px; }
+.dot {
+  width:10px; height:10px; border-radius:50%;
+  background:var(--pill); cursor:pointer;
+}
+.dot.active { background:var(--work); transform:scale(1.2); }
+.ibtn {
+  background:var(--card); border:none; color:var(--fg);
+  border-radius:14px; padding:8px 12px; font-size:15px; cursor:pointer;
+}
+.scr { display:none; flex-direction:column; gap:11px; flex:1; }
+.scr.active { display:flex; }
+.ext { text-align:center; font-size:17px; font-weight:700; }
+.rwrap {
+  position:relative; width:230px; height:230px; margin:0 auto;
+  display:flex; align-items:center; justify-content:center;
+}
+.rcent { position:absolute; text-align:center; }
+.plbl { font-size:11px; font-weight:800; letter-spacing:1px; }
+.tval { font-size:44px; font-weight:800; line-height:1.1; margin:2px 0; }
+.slbl { font-size:12px; color:var(--sub); font-weight:600; }
+.ctrls { display:flex; justify-content:center; align-items:center; gap:16px; }
+.cbtn {
+  width:48px; height:48px; border-radius:50%; border:none;
+  background:var(--card); color:var(--fg); font-size:18px; cursor:pointer;
+}
+.cbtn.play {
+  width:64px; height:64px; background:var(--work);
+  color:#0B0D0F; font-size:22px; font-weight:700;
+}
+.cgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.ccard {
+  background:var(--card); border-radius:18px;
+  padding:10px 8px; text-align:center;
+}
+.clbl { font-size:10px; font-weight:800; margin-bottom:4px; }
+.cval { font-size:20px; font-weight:800; margin-bottom:6px; cursor:pointer; }
+.cbtns { display:flex; gap:4px; }
+.cbtns button {
+  flex:1; background:var(--pill); border:none; color:var(--fg);
+  border-radius:10px; padding:7px 0; font-size:16px; cursor:pointer;
+}
+.card { background:var(--card); border-radius:18px; padding:14px; }
+.pbox { display:flex; align-items:center; justify-content:space-between; }
+.pbtn {
+  background:var(--pill); border:none; color:var(--work);
+  border-radius:12px; padding:8px 14px; font-size:13px;
+  font-weight:700; cursor:pointer;
+}
+.drow { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+.dbtn {
+  background:var(--card); border:none; color:var(--fg);
+  border-radius:12px; padding:8px 0; font-size:12px; font-weight:700;
+}
+.dbtn.active { background:var(--work); color:#0B0D0F; }
+.prow { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin:6px 0; }
+.prbtn {
+  background:var(--pill); border:none; color:var(--fg);
+  border-radius:10px; padding:7px 4px; font-size:11px; font-weight:700;
+}
+.prbtn.active { background:var(--rest); color:#FFF; }
+.irow { display:flex; gap:6px; margin-bottom:8px; }
+.inp {
+  background:var(--pill); border:none; color:var(--fg);
+  border-radius:10px; padding:8px 10px; font-size:13px; width:100%;
+}
+.mainbtn {
+  width:100%; background:var(--work); color:#0B0D0F; border:none;
+  border-radius:12px; padding:10px; font-size:13px; font-weight:800;
+}
+.sitem {
+  display:flex; justify-content:space-between; align-items:center;
+  background:var(--card); border-radius:12px; padding:8px 12px; font-size:12px;
+}
+.sgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.bars {
+  display:flex; align-items:flex-end; justify-content:space-between;
+  height:130px; padding-top:16px; gap:8px;
+}
+.bcol { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; }
+.bar { width:100%; max-width:26px; border-radius:8px; min-height:12px; }
+.srow { display:flex; justify-content:space-between; align-items:center; padding:4px 0; }
+.nav {
+  background:var(--card); border-radius:22px; padding:6px;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin-top:auto;
+}
+.nav button {
+  background:transparent; border:none; color:var(--sub);
+  border-radius:16px; padding:10px 4px; font-size:12px; font-weight:700;
+}
+.nav button.active { background:var(--pill); color:var(--work); }
 </style>
 </head>
-  <body>
+<body>
 <div class="app">
   <div class="top">
     <div class="logo">FitTrack</div>
     <div class="dots" id="dots"></div>
-    <button class="ibtn" id="vBtn" onclick="st.voice=!st.voice;render()">🔊</button>
+    <button class="ibtn" id="vBtn" onclick="toggleVoice()">🔊</button>
   </div>
 
   <div class="scr active" id="scr0">
@@ -82,9 +141,30 @@ body{margin:0;background:var(--bg);color:var(--fg);display:flex;justify-content:
       <button class="cbtn" onclick="skipP()">⏭</button>
     </div>
     <div class="cgrid">
-      <div class="ccard"><div class="clbl" style="color:var(--work)" id="lW">ПОДХОД</div><div class="cval" id="vW" onclick="editN('work')">00:45</div><div class="cbtns"><button onclick="adj('work',-1)">−</button><button onclick="adj('work',1)">+</button></div></div>
-      <div class="ccard"><div class="clbl" style="color:var(--rest)" id="lR">ОТДЫХ</div><div class="cval" id="vR" onclick="editN('rest')">00:30</div><div class="cbtns"><button onclick="adj('rest',-1)">−</button><button onclick="adj('rest',1)">+</button></div></div>
-      <div class="ccard"><div class="clbl" style="color:var(--done)" id="lS">КРУГИ</div><div class="cval" id="vS" onclick="editN('sets')">04</div><div class="cbtns"><button onclick="adjS(-1)">−</button><button onclick="adjS(1)">+</button></div></div>
+      <div class="ccard">
+        <div class="clbl" style="color:var(--work)" id="lW">ПОДХОД</div>
+        <div class="cval" id="vW" onclick="editN('work')">00:45</div>
+        <div class="cbtns">
+          <button onclick="adj('work',-1)">−</button>
+          <button onclick="adj('work',1)">+</button>
+        </div>
+      </div>
+      <div class="ccard">
+        <div class="clbl" style="color:var(--rest)" id="lR">ОТДЫХ</div>
+        <div class="cval" id="vR" onclick="editN('rest')">00:30</div>
+        <div class="cbtns">
+          <button onclick="adj('rest',-1)">−</button>
+          <button onclick="adj('rest',1)">+</button>
+        </div>
+      </div>
+      <div class="ccard">
+        <div class="clbl" style="color:var(--done)" id="lS">КРУГИ</div>
+        <div class="cval" id="vS" onclick="editN('sets')">04</div>
+        <div class="cbtns">
+          <button onclick="adjS(-1)">−</button>
+          <button onclick="adjS(1)">+</button>
+        </div>
+      </div>
     </div>
     <div style="font-size:13px;font-weight:700" id="plTit">План на сегодня</div>
     <div class="card pbox" id="tdBox"></div>
@@ -95,8 +175,15 @@ body{margin:0;background:var(--bg);color:var(--fg);display:flex;justify-content:
     <div class="drow" id="dRow"></div>
     <div class="card">
       <div class="prow" id="pRow"></div>
-      <div class="irow"><input class="inp" id="iNm" placeholder="Название"><input class="inp" id="iTm" style="width:90px;text-align:center" value="18:30"></div>
-      <div class="irow"><input class="inp" id="iW" type="number" value="45"><input class="inp" id="iR" type="number" value="30"><input class="inp" id="iS" type="number" value="4"></div>
+      <div class="irow">
+        <input class="inp" id="iNm" placeholder="Название">
+        <input class="inp" id="iTm" style="width:90px;text-align:center" value="18:30">
+      </div>
+      <div class="irow">
+        <input class="inp" id="iW" type="number" value="45">
+        <input class="inp" id="iR" type="number" value="30">
+        <input class="inp" id="iS" type="number" value="4">
+      </div>
       <button class="mainbtn" id="addB" onclick="saveP()">Назначить на день</button>
     </div>
     <div id="wList" style="display:flex;flex-direction:column;gap:5px"></div>
@@ -105,107 +192,253 @@ body{margin:0;background:var(--bg);color:var(--fg);display:flex;justify-content:
   <div class="scr" id="scr2">
     <div style="font-size:20px;font-weight:800" id="prHdr">Аналитика</div>
     <div class="sgrid">
-      <div class="card"><div style="font-size:22px;font-weight:800;color:var(--work)" id="stW">0</div><div style="font-size:11px;color:var(--sub)" id="cW">Тренировок</div></div>
-      <div class="card"><div style="font-size:22px;font-weight:800;color:var(--rest)" id="stS">0</div><div style="font-size:11px;color:var(--sub)" id="cS">Подходов</div></div>
-      <div class="card"><div style="font-size:22px;font-weight:800;color:var(--done)" id="stM">0</div><div style="font-size:11px;color:var(--sub)" id="cM">Минут</div></div>
+      <div class="card">
+        <div style="font-size:22px;font-weight:800;color:var(--work)" id="stW">0</div>
+        <div style="font-size:11px;color:var(--sub)" id="cW">Тренировок</div>
+      </div>
+      <div class="card">
+        <div style="font-size:22px;font-weight:800;color:var(--rest)" id="stS">0</div>
+        <div style="font-size:11px;color:var(--sub)" id="cS">Подходов</div>
+      </div>
+      <div class="card">
+        <div style="font-size:22px;font-weight:800;color:var(--done)" id="stM">0</div>
+        <div style="font-size:11px;color:var(--sub)" id="cM">Минут</div>
+      </div>
     </div>
-    <div class="card"><div style="font-size:13px;font-weight:700" id="wHdr">Активность за неделю</div><div class="bars" id="bBox"></div></div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:700" id="wHdr">Активность за неделю</div>
+      <div class="bars" id="bBox"></div>
+    </div>
   </div>
 
   <div class="scr" id="scr3">
     <div style="font-size:20px;font-weight:800" id="sHdr">Настройки</div>
     <div class="card" id="thList"></div>
-    <div class="card srow"><span style="font-weight:700;font-size:14px" id="lgL">Язык</span><div style="display:flex;gap:6px"><button class="pbtn" id="bEn" onclick="st.lang='en';render()">EN</button><button class="pbtn" id="bRu" onclick="st.lang='ru';render()">RU</button></div></div>
-    <div class="card">
-      <div class="srow"><span style="font-weight:700;font-size:14px" id="mL">Музыка на подходе</span><button class="pbtn" id="bMus" onclick="st.music=!st.music;syncM();render()">ВКЛ</button></div>
-      <div class="srow" style="margin-top:8px"><input type="file" id="mFiles" accept="audio/*" multiple style="display:none" onchange="st.tracks=Array.from(this.files).map(f=>URL.createObjectURL(f));render()"><button class="pbtn" style="width:100%" onclick="document.getElementById('mFiles').click()" id="pkM">+ Треки с iPhone (0)</button></div>
-      <div class="srow" style="margin-top:8px;gap:10px"><span style="font-size:12px;color:var(--sub)" id="vL">Громкость: 35%</span><input type="range" min="0" max="100" value="35" id="vRng" style="flex:1" oninput="st.vol=+this.value;db.vol=st.vol;saveDb();bgm.volume=st.vol/100;render()"></div>
+    <div class="card srow">
+      <span style="font-weight:700;font-size:14px" id="lgL">Язык</span>
+      <div style="display:flex;gap:6px">
+        <button class="pbtn" id="bEn" onclick="setLang('en')">EN</button>
+        <button class="pbtn" id="bRu" onclick="setLang('ru')">RU</button>
+      </div>
     </div>
-    <button class="card" style="border:none;color:#EF4444;font-weight:700;cursor:pointer" id="rsB" onclick="db={workouts:0,sets:0,seconds:0,week:Array(7).fill(0),schedule:db.schedule,vol:st.vol};saveDb();render()">Сбросить статистику</button>
+    <div class="card">
+      <div class="srow">
+        <span style="font-weight:700;font-size:14px" id="mL">Музыка на подходе</span>
+        <button class="pbtn" id="bMus" onclick="toggleMusic()">ВКЛ</button>
+      </div>
+      <div class="srow" style="margin-top:8px">
+        <input type="file" id="mFiles" accept="audio/*" multiple style="display:none" onchange="pickTracks(this.files)">
+        <button class="pbtn" style="width:100%" onclick="document.getElementById('mFiles').click()" id="pkM">+ Треки с iPhone (0)</button>
+      </div>
+      <div class="srow" style="margin-top:8px;gap:10px">
+        <span style="font-size:12px;color:var(--sub)" id="vL">Громкость: 35%</span>
+        <input type="range" min="0" max="100" value="35" id="vRng" style="flex:1" oninput="setVol(this.value)">
+      </div>
+    </div>
+    <button class="card" style="border:none;color:#EF4444;font-weight:700" id="rsB" onclick="resetDb()">Сбросить статистику</button>
   </div>
 
-  <div class="nav"><button id="n0" onclick="st.tab=0;render()">Таймер</button><button id="n1" onclick="st.tab=1;render()">План</button><button id="n2" onclick="st.tab=2;render()">Прогресс</button><button id="n3" onclick="st.tab=3;render()">Настройки</button></div>
+  <div class="nav">
+    <button id="n0" onclick="setTab(0)">Таймер</button>
+    <button id="n1" onclick="setTab(1)">План</button>
+    <button id="n2" onclick="setTab(2)">Прогресс</button>
+    <button id="n3" onclick="setTab(3)">Настройки</button>
+  </div>
 </div>
 <audio id="bgm" loop playsinline></audio>
 <audio id="das" src="PythonProject2/das.mp2" playsinline></audio>
-    <script>
-const TH=[{ru:"Лайм Неон",en:"Lime Neon",d:0,bg:"#0B0D0F",card:"#16191D",pill:"#22262C",fg:"#FFF",sub:"#7C828D",work:"#C6F432",rest:"#8B78FF",done:"#38BDF8"},{ru:"Apple Watch",en:"Apple Watch",d:1,bg:"#000",card:"#151517",pill:"#242428",fg:"#FFF",sub:"#8E8E93",work:"#C6F432",rest:"#0A84FF",done:"#FF9F0A"},{ru:"Океан",en:"Ocean",d:0,bg:"#090D16",card:"#121A2B",pill:"#1B2740",fg:"#F8FAFC",sub:"#64748B",work:"#38BDF8",rest:"#8B78FF",done:"#C6F432"},{ru:"Светлая iOS",en:"iOS Light",d:1,bg:"#F4F5F7",card:"#FFF",pill:"#E5E7EB",fg:"#111827",sub:"#6B7280",work:"#84CC16",rest:"#7C3AED",done:"#0284C7"}];
-const TX={
-  ru:{w:"ПОДХОД",r:"ОТДЫХ",dn:"ГОТОВО",s:"КРУГИ",so:(a,b)=>`Подход ${a} из ${b}`,pt:"План на сегодня",np:"План тренировки не назначен",nps:"Нажмите +, чтобы расписать неделю",t:["Таймер","План","Прогресс","Настройки"],sh:"План на неделю",ab:"Назначить на день",ph:"Аналитика",sw:"Тренировок",ss:"Подходов",sm:"Минут",wh:"Активность за неделю",days:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],sth:"Настройки",lg:"Язык",ms:"Музыка на подходе",rs:"Сбросить статистику",on:"ВКЛ",off:"ВЫКЛ",go:"Let's go!",rst:"Отдых",fin:"Тренировка завершена!",prs:[["Силовая",45,90,4],["Табата",20,10,8],["Кардио",60,30,5],["Своя",40,20,4]]},
-  en:{w:"WORK",r:"REST",dn:"DONE",s:"SETS",so:(a,b)=>`Set ${a} of ${b}`,pt:"Today's plan",np:"Workout plan not assigned",nps:"Tap + to schedule your week",t:["Timer","Plan","Progress","Settings"],sh:"Weekly Plan",ab:"Assign to day",ph:"Analytics",sw:"Workouts",ss:"Sets",sm:"Minutes",wh:"Weekly activity",days:["M","T","W","T","F","S","S"],sth:"Settings",lg:"Language",ms:"Workout Music",rs:"Reset Stats",on:"ON",off:"OFF",go:"Let's go!",rst:"Rest",fin:"Workout complete!",prs:[["Strength",45,90,4],["Tabata",20,10,8],["Cardio",60,30,5],["Custom",40,20,4]]}
-};
-let db={workouts:0,sets:0,seconds:0,week:Array(7).fill(0),schedule:{},vol:35};
-try{const raw=JSON.parse(localStorage.getItem("ft_db"));if(raw&&Array.isArray(raw.week))db=Object.assign(db,raw);}catch(e){}
-let st={work:45,rest:30,sets:4,cur:1,phase:"WORK",rem:45,run:false,voice:true,music:true,vol:db.vol||35,t:0,lang:"ru",tab:0,sDay:(new Date().getDay()+6)%7,sPr:0,ex:"Свободная тренировка",tracks:[],tid:null};
-const bgm=document.getElementById("bgm"),das=document.getElementById("das");
-function saveDb(){localStorage.setItem("ft_db",JSON.stringify(db))}
-function tdI(){return(new Date().getDay()+6)%7}
-if(db.schedule[tdI()]){let p=db.schedule[tdI()];Object.assign(st,{ex:p.name,work:p.work,rest:p.rest,sets:p.sets,rem:p.work})}
+<script>
+const TH = [
+  {ru:"Лайм Неон",en:"Lime Neon",d:0,bg:"#0B0D0F",card:"#16191D",pill:"#22262C",fg:"#FFF",sub:"#7C828D",work:"#C6F432",rest:"#8B78FF",done:"#38BDF8"},
+  {ru:"Apple Watch",en:"Apple Watch",d:1,bg:"#000",card:"#151517",pill:"#242428",fg:"#FFF",sub:"#8E8E93",work:"#C6F432",rest:"#0A84FF",done:"#FF9F0A"},
+  {ru:"Океан",en:"Ocean",d:0,bg:"#090D16",card:"#121A2B",pill:"#1B2740",fg:"#F8FAFC",sub:"#64748B",work:"#38BDF8",rest:"#8B78FF",done:"#C6F432"},
+  {ru:"Светлая iOS",en:"iOS Light",d:1,bg:"#F4F5F7",card:"#FFF",pill:"#E5E7EB",fg:"#111827",sub:"#6B7280",work:"#84CC16",rest:"#7C3AED",done:"#0284C7"}
+];
 
-function beep(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.value=0.35;o.connect(g);g.connect(c.destination);o.start();setTimeout(()=>{o.stop();c.close()},220)}catch(e){}}
-function playDas(){if(!st.voice)return;bgm.volume=Math.min(st.vol/100,0.1);setTimeout(()=>bgm.volume=st.vol/100,3200);das.volume=1;das.currentTime=0;das.play().catch(beep)}
-function speak(txt){if(!st.voice)return;bgm.volume=Math.min(st.vol/100,0.1);setTimeout(()=>bgm.volume=st.vol/100,1800);try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=txt==="Let's go!"?"en-US":"ru-RU";u.volume=1;window.speechSynthesis.speak(u)}catch(e){}}
-function syncM(){const p=st.run&&st.phase==="WORK"&&st.music&&st.tracks.length>0;if(p&&bgm.paused){bgm.src=st.tracks[Math.floor(Math.random()*st.tracks.length)];bgm.volume=st.vol/100;bgm.play().catch(()=>{})}else if(!p&&!bgm.paused)bgm.pause()}
-
-function drawR(){
-  const t=TH[st.t],svg=document.getElementById("rSvg"),col=st.phase==="WORK"?t.work:(st.phase==="REST"?t.rest:t.done);
-  const tot=st.phase==="WORK"?st.work:(st.phase==="REST"?st.rest:1),rat=st.phase==="DONE"?1:st.rem/Math.max(1,tot);
-  let h="";
-  if(t.d){
-    for(let i=0;i<60;i++){const a=(i*6-90)*Math.PI/180,m=i%5===0,r1=m?94:100,r2=110;h+=`<line x1="${115+r1*Math.cos(a)}" y1="${115+r1*Math.sin(a)}" x2="${115+r2*Math.cos(a)}" y2="${115+r2*Math.sin(a)}" stroke="${(i/60)<=rat?col:t.pill}" stroke-width="${m?3:1.5}" stroke-linecap="round"/>`}
-    const r=80,c=2*Math.PI*r;h+=`<circle cx="115" cy="115" r="${r}" fill="none" stroke="${t.pill}" stroke-width="8"/><circle cx="115" cy="115" r="${r}" fill="none" stroke="${col}" stroke-width="8" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-rat)}" transform="rotate(-90 115 115)" stroke-linecap="round"/>`;
-  }else{
-    const r=96,c=2*Math.PI*r;h+=`<circle cx="115" cy="115" r="${r}" fill="none" stroke="${t.pill}" stroke-width="14"/><circle cx="115" cy="115" r="${r}" fill="none" stroke="${col}" stroke-width="14" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-rat)}" transform="rotate(-90 115 115)" stroke-linecap="round"/>`;
+const TX = {
+  ru: {
+    w:"ПОДХОД", r:"ОТДЫХ", dn:"ГОТОВО", s:"КРУГИ",
+    so:(a,b)=>`Подход ${a} из ${b}`,
+    pt:"План на сегодня", np:"План тренировки не назначен",
+    nps:"Нажмите +, чтобы расписать неделю",
+    t:["Таймер","План","Прогресс","Настройки"],
+    sh:"План на неделю", ab:"Назначить на день",
+    ph:"Аналитика", sw:"Тренировок", ss:"Подходов", sm:"Минут",
+    wh:"Активность за неделю",
+    days:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],
+    sth:"Настройки", lg:"Язык", ms:"Музыка на подходе",
+    rs:"Сбросить статистику", on:"ВКЛ", off:"ВЫКЛ",
+    go:"Let's go!", rst:"Отдых", fin:"Тренировка завершена!",
+    prs:[["Силовая",45,90,4],["Табата",20,10,8],["Кардио",60,30,5],["Своя",40,20,4]]
+  },
+  en: {
+    w:"WORK", r:"REST", dn:"DONE", s:"SETS",
+    so:(a,b)=>`Set ${a} of ${b}`,
+    pt:"Today's plan", np:"Workout plan not assigned",
+    nps:"Tap + to schedule your week",
+    t:["Timer","Plan","Progress","Settings"],
+    sh:"Weekly Plan", ab:"Assign to day",
+    ph:"Analytics", sw:"Workouts", ss:"Sets", sm:"Minutes",
+    wh:"Weekly activity",
+    days:["M","T","W","T","F","S","S"],
+    sth:"Settings", lg:"Language", ms:"Workout Music",
+    rs:"Reset Stats", on:"ON", off:"OFF",
+    go:"Let's go!", rst:"Rest", fin:"Workout complete!",
+    prs:[["Strength",45,90,4],["Tabata",20,10,8],["Cardio",60,30,5],["Custom",40,20,4]]
   }
-  svg.innerHTML=h;
-  const tx=TX[st.lang];
-  document.getElementById("pLbl").textContent=st.phase==="WORK"?tx.w:(st.phase==="REST"?tx.r:tx.dn);
-  document.getElementById("pLbl").style.color=col;
-  document.getElementById("tVal").textContent=`${String(Math.floor(st.rem/60)).padStart(2,"0")}:${String(st.rem%60).padStart(2,"0")}`;
-  document.getElementById("sLbl").textContent=tx.so(st.cur,st.sets);
-  document.getElementById("pBtn").textContent=st.run?"⏸":"▶";
-  document.getElementById("pBtn").style.background=st.run?t.done:t.work;
-  document.getElementById("vW").textContent=`${String(Math.floor(st.work/60)).padStart(2,"0")}:${String(st.work%60).padStart(2,"0")}`;
-  document.getElementById("vR").textContent=`${String(Math.floor(st.rest/60)).padStart(2,"0")}:${String(st.rest%60).padStart(2,"0")}`;
-  document.getElementById("vS").textContent=String(st.sets).padStart(2,"0");
-  document.getElementById("exT").textContent=st.ex;
+};
+
+let db = {workouts:0, sets:0, seconds:0, week:Array(7).fill(0), schedule:{}, vol:35};
+try {
+  const raw = JSON.parse(localStorage.getItem("ft_db"));
+  if (raw && Array.isArray(raw.week)) db = Object.assign(db, raw);
+} catch(e) {}
+
+let st = {
+  work:45, rest:30, sets:4, cur:1, phase:"WORK", rem:45,
+  run:false, voice:true, music:true, vol:db.vol||35,
+  t:0, lang:"ru", tab:0, sDay:(new Date().getDay()+6)%7,
+  sPr:0, ex:"Свободная тренировка", tracks:[], tid:null
+};
+
+const bgm = document.getElementById("bgm");
+const das = document.getElementById("das");
+function saveDb() { localStorage.setItem("ft_db", JSON.stringify(db)); }
+function tdI() { return (new Date().getDay() + 6) % 7; }
+
+if (db.schedule[tdI()]) {
+  let p = db.schedule[tdI()];
+  Object.assign(st, {ex:p.name, work:p.work, rest:p.rest, sets:p.sets, rem:p.work});
 }
 
-function render(){
-  const t=TH[st.t],tx=TX[st.lang],r=document.documentElement.style;
-  ["bg","card","pill","fg","sub","work","rest","done"].forEach(k=>r.setProperty("--"+k,t[k]));
-  document.getElementById("dots").innerHTML=TH.map((_,i)=>`<div class="dot ${i===st.t?'active':''}" onclick="st.t=${i};render()"></div>`).join("");
-  document.getElementById("vBtn").textContent=st.voice?"🔊":"🔇";
-  for(let i=0;i<4;i++){document.getElementById("scr"+i).classList.toggle("active",st.tab===i);document.getElementById("n"+i).classList.toggle("active",st.tab===i);document.getElementById("n"+i).textContent=tx.t[i]}
-  document.getElementById("lW").textContent=tx.w;document.getElementById("lR").textContent=tx.r;document.getElementById("lS").textContent=tx.s;
-  document.getElementById("plTit").textContent=tx.pt;
-  const tk=tdI(),bx=document.getElementById("tdBox");
-  if(db.schedule[tk]){const p=db.schedule[tk];bx.innerHTML=`<div><div style="font-size:14px;font-weight:700">⏰ ${p.time} • ${p.name}</div><div style="font-size:12px;color:var(--sub)">${p.sets} × ${p.work}с / ${p.rest}с</div></div><button class="pbtn" style="background:var(--work);color:#0B0D0F" onclick="loadTd()">▶</button>`}
-  else bx.innerHTML=`<div><div style="font-size:14px;font-weight:700">${tx.np}</div><div style="font-size:12px;color:var(--sub)">${tx.nps}</div></div><button class="pbtn" onclick="st.tab=1;render()">+</button>`;
-  document.getElementById("scHdr").textContent=tx.sh;
-  document.getElementById("dRow").innerHTML=tx.days.map((d,i)=>`<button class="dbtn ${i===st.sDay?'active':''}" onclick="st.sDay=${i};render()">${d}</button>`).join("");
-  document.getElementById("pRow").innerHTML=tx.prs.map((p,i)=>`<button class="prbtn ${i===st.sPr?'active':''}" onclick="selP(${i})">${p.at(0)}</button>`).join("");
-  document.getElementById("addB").textContent=tx.ab;
-  document.getElementById("wList").innerHTML=tx.days.map((d,i)=>{const p=db.schedule[i];return `<div class="sitem"><span><b style="color:var(--work)">${d}</b> &nbsp; ${p?`${p.time} — ${p.name} (${p.sets}×${p.work}с)`:"—"}</span>${p?`<span style="color:#EF4444;cursor:pointer;font-weight:800" onclick="delete db.schedule[${i}];saveDb();render()">✕</span>`:""}</div>`}).join("");
-  document.getElementById("prHdr").textContent=tx.ph;
-  document.getElementById("stW").textContent=db.workouts;document.getElementById("stS").textContent=db.sets;document.getElementById("stM").textContent=(db.seconds/60).toFixed(1);
-  document.getElementById("cW").textContent=tx.sw;document.getElementById("cS").textContent=tx.ss;document.getElementById("cM").textContent=tx.sm;
-  document.getElementById("wHdr").textContent=tx.wh;
-  const mv=Math.max(1,...db.week);
-  document.getElementById("bBox").innerHTML=tx.days.map((d,i)=>{const v=db.week[i],h=v===0?12:Math.max(20,Math.round((v/mv)*105));return `<div class="bcol"><span style="font-size:10px;font-weight:700">${v||""}</span><div class="bar" style="height:${h}px;background:${i===tk?'var(--work)':(v>0?'var(--rest)':'var(--pill)')}"></div><span style="font-size:11px;color:${i===tk?'var(--fg)':'var(--sub)'}">${d}</span></div>`}).join("");
-  document.getElementById("sHdr").textContent=tx.sth;
-  document.getElementById("thList").innerHTML=TH.map((th,i)=>`<div class="srow" style="cursor:pointer;padding:6px 0;color:${i===st.t?'var(--work)':'var(--sub)'};font-weight:700" onclick="st.t=${i};render()">${i===st.t?'●':'○'} &nbsp; ${th[st.lang]}</div>`).join("");
-  document.getElementById("lgL").textContent=tx.lg;
-  document.getElementById("bRu").style.background=st.lang==="ru"?"var(--work)":"var(--pill)";document.getElementById("bRu").style.color=st.lang==="ru"?"#0B0D0F":"var(--fg)";
-  document.getElementById("bEn").style.background=st.lang==="en"?"var(--work)":"var(--pill)";document.getElementById("bEn").style.color=st.lang==="en"?"#0B0D0F":"var(--fg)";
-  document.getElementById("mL").textContent=tx.ms;document.getElementById("bMus").textContent=st.music?tx.on:tx.off;
-  document.getElementById("pkM").textContent=`+ ${st.lang==="ru"?"Треки с iPhone":"Pick tracks"} (${st.tracks.length})`;
-  document.getElementById("vRng").value=st.vol;document.getElementById("vL").textContent=`${st.lang==="ru"?"Громкость":"Volume"}: ${st.vol}%`;
-  document.getElementById("rsB").textContent=tx.rs;
-  drawR();syncM();
+function beep() {
+  try {
+    const c = new (window.AudioContext || window.webkitAudioContext)();
+    const o = c.createOscillator(), g = c.createGain();
+    o.frequency.value = 880; g.gain.value = 0.35;
+    o.connect(g); g.connect(c.destination); o.start();
+    setTimeout(() => { o.stop(); c.close(); }, 220);
+  } catch(e) {}
 }
 
+function playDas() {
+  if (!st.voice) return;
+  bgm.volume = Math.min(st.vol / 100, 0.1);
+  setTimeout(() => { bgm.volume = st.vol / 100; }, 3200);
+  das.volume = 1; das.currentTime = 0;
+  das.play().catch(beep);
+}
 
+function speak(txt) {
+  if (!st.voice) return;
+  bgm.volume = Math.min(st.vol / 100, 0.1);
+  setTimeout(() => { bgm.volume = st.vol / 100; }, 1800);
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = txt === "Let's go!" ? "en-US" : "ru-RU";
+    u.volume = 1;
+    window.speechSynthesis.speak(u);
+  } catch(e) {}
+}
 
+function syncM() {
+  const play = st.run && st.phase === "WORK" && st.music && st.tracks.length > 0;
+  if (play && bgm.paused) {
+    bgm.src = st.tracks[Math.floor(Math.random() * st.tracks.length)];
+    bgm.volume = st.vol / 100;
+    bgm.play().catch(() => {});
+  } else if (!play && !bgm.paused) {
+    bgm.pause();
+  }
+}
 
+function drawR() {
+  const t = TH[st.t], svg = document.getElementById("rSvg");
+  const col = st.phase === "WORK" ? t.work : (st.phase === "REST" ? t.rest : t.done);
+  const tot = st.phase === "WORK" ? st.work : (st.phase === "REST" ? st.rest : 1);
+  const rat = st.phase === "DONE" ? 1 : st.rem / Math.max(1, tot);
+  let h = "";
+  if (t.d) {
+    for (let i = 0; i < 60; i++) {
+      const a = (i * 6 - 90) * Math.PI / 180, m = i % 5 === 0, r1 = m ? 94 : 100, r2 = 110;
+      const sc = (i / 60) <= rat ? col : t.pill;
+      h += `<line x1="${115+r1*Math.cos(a)}" y1="${115+r1*Math.sin(a)}" x2="${115+r2*Math.cos(a)}" y2="${115+r2*Math.sin(a)}" stroke="${sc}" stroke-width="${m?3:1.5}" stroke-linecap="round"/>`;
+    }
+    const r = 80, c = 2 * Math.PI * r;
+    h += `<circle cx="115" cy="115" r="${r}" fill="none" stroke="${t.pill}" stroke-width="8"/>`;
+    h += `<circle cx="115" cy="115" r="${r}" fill="none" stroke="${col}" stroke-width="8" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-rat)}" transform="rotate(-90 115 115)" stroke-linecap="round"/>`;
+  } else {
+    const r = 96, c = 2 * Math.PI * r;
+    h += `<circle cx="115" cy="115" r="${r}" fill="none" stroke="${t.pill}" stroke-width="14"/>`;
+    h += `<circle cx="115" cy="115" r="${r}" fill="none" stroke="${col}" stroke-width="14" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-rat)}" transform="rotate(-90 115 115)" stroke-linecap="round"/>`;
+  }
+  svg.innerHTML = h;
+  const tx = TX[st.lang];
+  document.getElementById("pLbl").textContent = st.phase === "WORK" ? tx.w : (st.phase === "REST" ? tx.r : tx.dn);
+  document.getElementById("pLbl").style.color = col;
+  const m = String(Math.floor(st.rem / 60)).padStart(2, "0");
+  const s = String(st.rem % 60).padStart(2, "0");
+  document.getElementById("tVal").textContent = `${m}:${s}`;
+  document.getElementById("sLbl").textContent = tx.so(st.cur, st.sets);
+  document.getElementById("pBtn").textContent = st.run ? "⏸" : "▶";
+  document.getElementById("pBtn").style.background = st.run ? t.done : t.work;
+  const wm = String(Math.floor(st.work / 60)).padStart(2, "0");
+  const ws = String(st.work % 60).padStart(2, "0");
+  const rm = String(Math.floor(st.rest / 60)).padStart(2, "0");
+  const rs = String(st.rest % 60).padStart(2, "0");
+  document.getElementById("vW").textContent = `${wm}:${ws}`;
+  document.getElementById("vR").textContent = `${rm}:${rs}`;
+  document.getElementById("vS").textContent = String(st.sets).padStart(2, "0");
+  document.getElementById("exT").textContent = st.ex;
+}
 
+function render() {
+  const t = TH[st.t], tx = TX[st.lang], r = document.documentElement.style;
+  ["bg","card","pill","fg","sub","work","rest","done"].forEach(k => r.setProperty("--" + k, t[k]));
+  document.getElementById("dots").innerHTML = TH.map((_, i) =>
+    `<div class="dot ${i===st.t?'active':''}" onclick="setTheme(${i})"></div>`
+  ).join("");
+  document.getElementById("vBtn").textContent = st.voice ? "🔊" : "🔇";
+  for (let i = 0; i < 4; i++) {
+    document.getElementById("scr" + i).classList.toggle("active", st.tab === i);
+    document.getElementById("n" + i).classList.toggle("active", st.tab === i);
+    document.getElementById("n" + i).textContent = tx.t[i];
+  }
+  document.getElementById("lW").textContent = tx.w;
+  document.getElementById("lR").textContent = tx.r;
+  document.getElementById("lS").textContent = tx.s;
+  document.getElementById("plTit").textContent = tx.pt;
+  const tk = tdI(), bx = document.getElementById("tdBox");
+  if (db.schedule[tk]) {
+    const p = db.schedule[tk];
+    bx.innerHTML = `<div><div style="font-size:14px;font-weight:700">⏰ ${p.time} • ${p.name}</div><div style="font-size:12px;color:var(--sub)">${p.sets} × ${p.work}с / ${p.rest}с</div></div><button class="pbtn" style="background:var(--work);color:#0B0D0F" onclick="loadTd()">▶</button>`;
+  } else {
+    bx.innerHTML = `<div><div style="font-size:14px;font-weight:700">${tx.np}</div><div style="font-size:12px;color:var(--sub)">${tx.nps}</div></div><button class="pbtn" onclick="setTab(1)">+</button>`;
+  }
+  document.getElementById("scHdr").textContent = tx.sh;
+  document.getElementById("dRow").innerHTML = tx.days.map((d, i) =>
+    `<button class="dbtn ${i===st.sDay?'active':''}" onclick="setDay(${i})">${d}</button>`
+  ).join("");
+  document.getElementById("pRow").innerHTML = tx.prs.map((p, i) =>
+    `<button class="prbtn ${i===st.sPr?'active':''}" onclick="selP(${i})">${p.at(0)}</button>`
+  ).join("");
+  document.getElementById("addB").textContent = tx.ab;
+  document.getElementById("wList").innerHTML = tx.days.map((d, i) => {
+    const p = db.schedule[i];
+    const info = p ? `${p.time} — ${p.name} (${p.sets}×${p.work}с)` : "—";
+    const del = p ? `<span style="color:#EF4444;cursor:pointer;font-weight:800" onclick="delP(${i})">✕</span>` : "";
+    return `<div class="sitem"><span><b style="color:var(--work)">${d}</b> &nbsp; ${info}</span>${del}</div>`;
+  }).join("");
+  document.getElementById("prHdr").textContent = tx.ph;
+  document.getElementById("stW").textContent = db.workouts;
+  document.getElementById("stS").textContent = db.sets;
+  document.getElementById("stM").textContent = (db.seconds / 60).toFixed(1);
+  document.getElementById("cW").textContent = tx.sw;
+  document.getElementById("cS").textContent = tx.ss;
+  document.getElementById("cM").textContent = tx.sm;
+  document.getElementById("wHdr").textContent = tx.wh;
+  const mv = Math.max(1, ...db.week);
+  document.getElementById("bBox").innerHTML = tx.days.map((d, i) => {
+    const v = db.week[i], h = v === 0 ? 12 : Math.max(20, Math.round((v / mv) * 105));
+    const bc = i === tk ? "var(--work)" : (v > 0 ? "var(--rest)" : "var(--pill)");
