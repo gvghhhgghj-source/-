@@ -58,7 +58,7 @@ body{margin:0;background:var(--bg);color:var(--fg);display:flex;justify-content:
 .nav button.active{background:var(--pill);color:var(--work)}
 </style>
 </head>
-<body>
+  <body>
 <div class="app">
   <div class="top">
     <div class="logo">FitTrack</div>
@@ -126,6 +126,78 @@ body{margin:0;background:var(--bg);color:var(--fg);display:flex;justify-content:
 
   <div class="nav"><button id="n0" onclick="st.tab=0;render()">Таймер</button><button id="n1" onclick="st.tab=1;render()">План</button><button id="n2" onclick="st.tab=2;render()">Прогресс</button><button id="n3" onclick="st.tab=3;render()">Настройки</button></div>
 </div>
-
 <audio id="bgm" loop playsinline></audio>
 <audio id="das" src="PythonProject2/das.mp2" playsinline></audio>
+<script>
+const TH=[{ru:"Лайм Неон",en:"Lime Neon",d:0,bg:"#0B0D0F",card:"#16191D",pill:"#22262C",fg:"#FFF",sub:"#7C828D",work:"#C6F432",rest:"#8B78FF",done:"#38BDF8"},{ru:"Apple Watch",en:"Apple Watch",d:1,bg:"#000",card:"#151517",pill:"#242428",fg:"#FFF",sub:"#8E8E93",work:"#C6F432",rest:"#0A84FF",done:"#FF9F0A"},{ru:"Океан",en:"Ocean",d:0,bg:"#090D16",card:"#121A2B",pill:"#1B2740",fg:"#F8FAFC",sub:"#64748B",work:"#38BDF8",rest:"#8B78FF",done:"#C6F432"},{ru:"Светлая iOS",en:"iOS Light",d:1,bg:"#F4F5F7",card:"#FFF",pill:"#E5E7EB",fg:"#111827",sub:"#6B7280",work:"#84CC16",rest:"#7C3AED",done:"#0284C7"}];
+const TX={
+  ru:{w:"ПОДХОД",r:"ОТДЫХ",dn:"ГОТОВО",s:"КРУГИ",so:(a,b)=>`Подход ${a} из ${b}`,pt:"План на сегодня",np:"План тренировки не назначен",nps:"Нажмите +, чтобы расписать неделю",t:["Таймер","План","Прогресс","Настройки"],sh:"План на неделю",ab:"Назначить на день",ph:"Аналитика",sw:"Тренировок",ss:"Подходов",sm:"Минут",wh:"Активность за неделю",days:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],sth:"Настройки",lg:"Язык",ms:"Музыка на подходе",rs:"Сбросить статистику",on:"ВКЛ",off:"ВЫКЛ",go:"Let's go!",rst:"Отдых",fin:"Тренировка завершена!",prs:[["Силовая",45,90,4],["Табата",20,10,8],["Кардио",60,30,5],["Своя",40,20,4]]},
+  en:{w:"WORK",r:"REST",dn:"DONE",s:"SETS",so:(a,b)=>`Set ${a} of ${b}`,pt:"Today's plan",np:"Workout plan not assigned",nps:"Tap + to schedule your week",t:["Timer","Plan","Progress","Settings"],sh:"Weekly Plan",ab:"Assign to day",ph:"Analytics",sw:"Workouts",ss:"Sets",sm:"Minutes",wh:"Weekly activity",days:["M","T","W","T","F","S","S"],sth:"Settings",lg:"Language",ms:"Workout Music",rs:"Reset Stats",on:"ON",off:"OFF",go:"Let's go!",rst:"Rest",fin:"Workout complete!",prs:[["Strength",45,90,4],["Tabata",20,10,8],["Cardio",60,30,5],["Custom",40,20,4]]}
+};
+let db=JSON.parse(localStorage.getItem("ft_db")||'{"workouts":0,"sets":0,"seconds":0,"week":[0,0,0,0,0,0,0],"schedule":{},"vol":35}');
+let st={work:45,rest:30,sets:4,cur:1,phase:"WORK",rem:45,run:false,voice:true,music:true,vol:db.vol||35,t:0,lang:"ru",tab:0,sDay:(new Date().getDay()+6)%7,sPr:0,ex:"Свободная тренировка",tracks:[],tid:null};
+const bgm=document.getElementById("bgm"),das=document.getElementById("das");
+function saveDb(){localStorage.setItem("ft_db",JSON.stringify(db))}
+function tdI(){return(new Date().getDay()+6)%7}
+if(db.schedule[tdI()]){let p=db.schedule[tdI()];Object.assign(st,{ex:p.name,work:p.work,rest:p.rest,sets:p.sets,rem:p.work})}
+function beep(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.value=0.35;o.connect(g);g.connect(ctx.destination);o.start();setTimeout(()=>{o.stop();c.close()},220)}catch(e){}}
+function playDas(){if(!st.voice)return;bgm.volume=Math.min(st.vol/100,0.1);setTimeout(()=>bgm.volume=st.vol/100,3200);das.volume=1;das.currentTime=0;das.play().catch(beep)}
+function speak(txt){if(!st.voice)return;bgm.volume=Math.min(st.vol/100,0.1);setTimeout(()=>bgm.volume=st.vol/100,1800);try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=txt==="Let's go!"?"en-US":"ru-RU";u.volume=1;window.speechSynthesis.speak(u)}catch(e){}}
+function syncM(){const p=st.run&&st.phase==="WORK"&&st.music&&st.tracks.length>0;if(p&&bgm.paused){bgm.src=st.tracks[Math.floor(Math.random()*st.tracks.length)];bgm.volume=st.vol/100;bgm.play().catch(()=>{})}else if(!p&&!bgm.paused)bgm.pause()}
+function drawR(){
+  const t=TH[st.t],svg=document.getElementById("rSvg"),col=st.phase==="WORK"?t.work:(st.phase==="REST"?t.rest:t.done);
+  const tot=st.phase==="WORK"?st.work:(st.phase==="REST"?st.rest:1),rat=st.phase==="DONE"?1:st.rem/Math.max(1,tot);
+  let h="";
+  if(t.d){
+    for(let i=0;i<60;i++){const a=(i*6-90)*Math.PI/180,m=i%5===0,r1=m?94:100,r2=110;h+=`<line x1="${115+r1*Math.cos(a)}" y1="${115+r1*Math.sin(a)}" x2="${115+r2*Math.cos(a)}" y2="${115+r2*Math.sin(a)}" stroke="${(i/60)<=rat?col:t.pill}" stroke-width="${m?3:1.5}" stroke-linecap="round"/>`}
+    const r=80,c=2*Math.PI*r;h+=`<circle cx="115" cy="115" r="${r}" fill="none" stroke="${t.pill}" stroke-width="8"/><circle cx="115" cy="115" r="${r}" fill="none" stroke="${col}" stroke-width="8" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-rat)}" transform="rotate(-90 115 115)" stroke-linecap="round"/>`;
+  }else{
+    const r=96,c=2*Math.PI*r;h+=`<circle cx="115" cy="115" r="${r}" fill="none" stroke="${t.pill}" stroke-width="14"/><circle cx="115" cy="115" r="${r}" fill="none" stroke="${col}" stroke-width="14" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-rat)}" transform="rotate(-90 115 115)" stroke-linecap="round"/>`;
+  }
+  svg.innerHTML=h;
+  const tx=TX[st.lang];
+  document.getElementById("pLbl").textContent=st.phase==="WORK"?tx.w:(st.phase==="REST"?tx.r:tx.dn);
+  document.getElementById("pLbl").style.color=col;
+  document.getElementById("tVal").textContent=`${String(Math.floor(st.rem/60)).padStart(2,"0")}:${String(st.rem%60).padStart(2,"0")}`;
+  document.getElementById("sLbl").textContent=tx.so(st.cur,st.sets);
+  document.getElementById("pBtn").textContent=st.run?"⏸":"▶";
+  document.getElementById("pBtn").style.background=st.run?t.done:t.work;
+  document.getElementById("vW").textContent=`${String(Math.floor(st.work/60)).padStart(2,"0")}:${String(st.work%60).padStart(2,"0")}`;
+  document.getElementById("vR").textContent=`${String(Math.floor(st.rest/60)).padStart(2,"0")}:${String(st.rest%60).padStart(2,"0")}`;
+  document.getElementById("vS").textContent=String(st.sets).padStart(2,"0");
+  document.getElementById("exT").textContent=st.ex;
+}
+function render(){
+  const t=TH[st.t],tx=TX[st.lang],r=document.documentElement.style;
+  ["bg","card","pill","fg","sub","work","rest","done"].forEach(k=>r.setProperty("--"+k,t[k]));
+  document.getElementById("dots").innerHTML=TH.map((_,i)=>`<div class="dot ${i===st.t?'active':''}" onclick="st.t=${i};render()"></div>`).join("");
+  document.getElementById("vBtn").textContent=st.voice?"🔊":"🔇";
+  [0,1,2,3].forEach(i=>{document.getElementById("scr"+i).classList.toggle("active",st.tab===i);document.getElementById("n"+i).classList.toggle("active",st.tab===i);document.getElementById("n"+i).textContent=tx.t[i]});
+  document.getElementById("lW").textContent=tx.w;document.getElementById("lR").textContent=tx.r;document.getElementById("lS").textContent=tx.s;
+  document.getElementById("plTit").textContent=tx.pt;
+  const tk=tdI(),bx=document.getElementById("tdBox");
+  if(db.schedule[tk]){const p=db.schedule[tk];bx.innerHTML=`<div><div style="font-size:14px;font-weight:700">⏰ ${p.time} • ${p.name}</div><div style="font-size:12px;color:var(--sub)">${p.sets} × ${p.work}с / ${p.rest}с</div></div><button class="pbtn" style="background:var(--work);color:#0B0D0F" onclick="loadTd()">▶</button>`}
+  else bx.innerHTML=`<div><div style="font-size:14px;font-weight:700">${tx.np}</div><div style="font-size:12px;color:var(--sub)">${tx.nps}</div></div><button class="pbtn" onclick="st.tab=1;render()">+</button>`;
+  document.getElementById("scHdr").textContent=tx.sh;
+  document.getElementById("dRow").innerHTML=tx.days.map((d,i)=>`<button class="dbtn ${i===st.sDay?'active':''}" onclick="st.sDay=${i};render()">${d}</button>`).join("");
+  document.getElementById("pRow").innerHTML=tx.prs.map((p,i)=>`<button class="prbtn ${i===st.sPr?'active':''}" onclick="selP(${i})">${p[0]}</button>`).join("");
+  document.getElementById("addB").textContent=tx.ab;
+  document.getElementById("wList").innerHTML=tx.days.map((d,i)=>{const p=db.schedule[i];return `<div class="sitem"><span><b style="color:var(--work)">${d}</b> &nbsp; ${p?`${p.time} — ${p.name} (${p.sets}×${p.work}с)`:"—"}</span>${p?`<span style="color:#EF4444;cursor:pointer;font-weight:800" onclick="delete db.schedule[${i}];saveDb();render()">✕</span>`:""}</div>`}).join("");
+  document.getElementById("prHdr").textContent=tx.ph;
+  document.getElementById("stW").textContent=db.workouts;document.getElementById("stS").textContent=db.sets;document.getElementById("stM").textContent=(db.seconds/60).toFixed(1);
+  document.getElementById("cW").textContent=tx.sw;document.getElementById("cS").textContent=tx.ss;document.getElementById("cM").textContent=tx.sm;
+  document.getElementById("wHdr").textContent=tx.wh;
+  const mv=Math.max(1,...db.week);
+  document.getElementById("bBox").innerHTML=tx.days.map((d,i)=>{const v=db.week[i],h=v===0?12:Math.max(20,Math.round((v/mv)*105));return `<div class="bcol"><span style="font-size:10px;font-weight:700">${v||""}</span><div class="bar" style="height:${h}px;background:${i===tk?'var(--work)':(v>0?'var(--rest)':'var(--pill)')}"></div><span style="font-size:11px;color:${i===tk?'var(--fg)':'var(--sub)'}">${d}</span></div>`}).join("");
+  document.getElementById("sHdr").textContent=tx.sth;
+  document.getElementById("thList").innerHTML=TH.map((th,i)=>`<div class="srow" style="cursor:pointer;padding:6px 0;color:${i===st.t?'var(--work)':'var(--sub)'};font-weight:700" onclick="st.t=${i};render()">${i===st.t?'●':'○'} &nbsp; ${th[st.lang]}</div>`).join("");
+  document.getElementById("lgL").textContent=tx.lg;
+  document.getElementById("bRu").style.background=st.lang==="ru"?"var(--work)":"var(--pill)";document.getElementById("bRu").style.color=st.lang==="ru"?"#0B0D0F":"var(--fg)";
+  document.getElementById("bEn").style.background=st.lang==="en"?"var(--work)":"var(--pill)";document.getElementById("bEn").style.color=st.lang==="en"?"#0B0D0F":"var(--fg)";
+  document.getElementById("mL").textContent=tx.ms;document.getElementById("bMus").textContent=st.music?tx.on:tx.off;
+  document.getElementById("pkM").textContent=`+ ${st.lang==="ru"?"Треки с iPhone":"Pick tracks"} (${st.tracks.length})`;
+  document.getElementById("vRng").value=st.vol;document.getElementById("vL").textContent=`${st.lang==="ru"?"Громкость":"Volume"}: ${st.vol}%`;
+  document.getElementById("rsB").textContent=tx.rs;
+  drawR();syncM();
+}
+
